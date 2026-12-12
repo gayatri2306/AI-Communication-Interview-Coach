@@ -6,7 +6,11 @@ import os
 
 # Load API key
 load_dotenv()
-api_key = os.getenv("GEMINI_API_KEY")
+try:
+   api_key = os.getenv("GEMINI_API_KEY")
+except Exception:
+    api_key = os.getenv("GEMINI_API_KEY")
+
 
 # Connect Gemini AI
 if api_key:
